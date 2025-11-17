@@ -1,0 +1,96 @@
+:root {
+    --bg-color: #2c3e50; /* Dark Blue/Gray */
+    --display-color: #34495e; /* Slightly darker */
+    --key-color: #ecf0f1; /* Light Gray/Off-White */
+    --operator-color: #f39c12; /* Orange */
+    --equals-color: #e74c3c; /* Red */
+    --text-color: #ffffff; /* White */
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: 'Arial', sans-serif;
+}
+
+/* Calculator Container */
+.calculator {
+    width: 300px;
+    background-color: var(--display-color);
+    border-radius: 12px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+}
+
+/* Display Screen */
+.calculator-display {
+    padding: 20px;
+    background-color: var(--display-color);
+    text-align: right;
+    word-wrap: break-word;
+    word-break: break-all;
+    border-bottom: 2px solid var(--bg-color);
+}
+
+.previous-operand {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 1.2rem;
+    height: 1.2rem;
+    margin-bottom: 5px;
+}
+
+.current-operand {
+    color: var(--text-color);
+    font-size: 2.5rem;
+    font-weight: bold;
+    min-height: 2.5rem;
+}
+
+/* Buttons Grid */
+.calculator-keys {
+    display: grid;
+    /* Sets up 4 columns of equal width */
+    grid-template-columns: repeat(4, 1fr); 
+}
+
+button {
+    padding: 20px;
+    border: 1px solid var(--bg-color);
+    background-color: var(--key-color);
+    font-size: 1.5rem;
+    cursor: pointer;
+    outline: none;
+    transition: background-color 0.1s;
+}
+
+button:hover {
+    filter: brightness(0.95);
+}
+
+/* Operator Keys */
+.operator {
+    background-color: var(--operator-color);
+    color: var(--text-color);
+}
+
+.clear-btn {
+    background-color: var(--equals-color);
+    color: var(--text-color);
+    /* Makes AC button span two columns */
+    grid-column: span 2; 
+}
+
+/* Equals Key */
+.equal-sign {
+    background-color: var(--equals-color);
+    color: var(--text-color);
+    grid-column: span 2; 
+}
+.span-two {
+    grid-column: span 2;
+}
